@@ -19,6 +19,10 @@ assets/img/           → imagens
 1. Suba estes arquivos no repositório.
 2. Em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`.
 3. O site fica disponível em `https://vicobarreto.github.io/calu-telecom/`.
+   
+## Preview online 
+
+- 'calu-telecom.vibepreview.com'
 
 ## Contato
 
