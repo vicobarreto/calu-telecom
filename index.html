@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calú Telecom — Telefonia IP para empresas com suporte de verdade</title>
+<meta name="description" content="Telefonia IP confiável para empresas: conta até 40% mais econômica, PABX e URA em nuvem, portabilidade sem burocracia e suporte humano resolvido em até 4 horas. Fale com a Calú Telecom.">
+<link rel="icon" href="assets/img/logo-calu.png">
+
+<!-- Fonte da marca: Sora (Google Fonts) com fallback system-ui -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   TOKENS — paleta e tipografia idênticas ao original Calú Telecom
+   ========================================================================== */
+:root{
+  --laranja:#FF8900;
+  --laranja-hover:#E67C00;
+  --grafite:#242424;
+  --cinza-bg:#F0F3F5;
+  --cinza-bg2:#F3F4F6;
+  --cinza-texto:#56595A;
+  --cinza-suave:#91999D;
+  --pessego:#FFF4EC;
+  --pessego2:#FFE9D0;
+  --branco:#FFFFFF;
+  --radius-card:22px;
+  --radius-pill:100px;
+  --container:1200px;
+  --sombra-card:0 24px 60px rgba(36,36,36,.08);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Sora',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--grafite);
+  background:var(--branco);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.12;margin:0;font-weight:700}
+p{margin:0}
+
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
+.destaque{color:var(--laranja)}
+
+/* Tipografia fluida */
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.5px}
+.titulo{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:700;letter-spacing:-.5px}
+
+/* Kicker pill */
+.kicker{
+  display:inline-block;
+  background:var(--laranja);
+  color:#fff;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  padding:9px 22px;
+  border-radius:var(--radius-pill);
+}
+.kicker.suave{background:var(--pessego2);color:var(--laranja)}
+
+/* Botões pill uppercase */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:16px 34px;
+  border-radius:var(--radius-pill);
+  font-weight:600;font-size:.9rem;
+  text-transform:uppercase;letter-spacing:.5px;
+  cursor:pointer;border:none;
+  transition:background .25s,transform .25s,box-shadow .25s;
+}
+.btn-laranja{background:var(--laranja);color:#fff}
+.btn-laranja:hover{background:var(--laranja-hover);transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,137,0,.32)}
+
+.sub{color:var(--cinza-texto);font-size:1.05rem}
+
+/* ==========================================================================
+   ANIMAÇÕES DE REVEAL (vanilla, via IntersectionObserver)
+   ========================================================================== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+[data-stagger] > *{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+[data-stagger].is-visible > *{opacity:1;transform:none}
+
+/* ==========================================================================
+   HEADER (branco, sticky)
+   ========================================================================== */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:#fff;
+  border-bottom:1px solid #eef1f3;
+}
+.header .container{display:flex;align-items:center;justify-content:space-between;height:82px}
+.header .logo img{height:52px;width:auto}
+.header .btn{padding:13px 30px}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero{
+  position:relative;
+  background:var(--cinza-bg);
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('assets/img/orig/hero-bg2.jpg') center/cover no-repeat;
+  opacity:.9;pointer-events:none;
+}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;min-height:600px}
+.hero-txt{padding:60px 0}
+.hero-txt h1{max-width:560px}
+.hero-txt .sub{max-width:480px;margin-top:24px;font-size:1.12rem}
+.hero-cta{display:flex;align-items:center;gap:20px;margin-top:38px}
+
+/* Botão play redondo (SVG melhorado) */
+.play-btn{
+  position:relative;width:64px;height:64px;flex:none;
+  border-radius:50%;background:var(--grafite);
+  display:grid;place-items:center;cursor:pointer;border:none;
+  transition:transform .25s;
+}
+.play-btn:hover{transform:scale(1.06)}
+.play-btn svg{width:24px;height:24px}
+.play-btn .tri{fill:#fff;transition:transform .25s}
+.play-btn:hover .tri{transform:translateX(1px) scale(1.05)}
+/* anel de pulso sutil */
+.play-btn::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid var(--grafite);
+  animation:playPulse 2.6s ease-out infinite;
+}
+@keyframes playPulse{
+  0%{transform:scale(1);opacity:.5}
+  100%{transform:scale(1.6);opacity:0}
+}
+.hero-foto{position:relative;z-index:2;align-self:end}
+.hero-foto img{margin-left:auto;max-height:640px;width:auto}
+
+/* ==========================================================================
+   BENEFÍCIOS
+   ========================================================================== */
+.beneficios{background:var(--cinza-bg);padding:30px 0 90px}
+.benef-top{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:56px}
+.benef-top .kicker{margin-bottom:20px}
+.benef-top .sub{padding-bottom:6px}
+.benef-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.benef-card{padding:14px 20px}
+.benef-card.elevado{
+  background:#fff;border-radius:var(--radius-card);
+  box-shadow:var(--sombra-card);padding:44px 34px;
+}
+.benef-ico{
+  width:88px;height:88px;border-radius:50%;
+  background:var(--pessego2);
+  display:grid;place-items:center;margin-bottom:26px;
+}
+.benef-ico.escuro{background:var(--grafite)}
+.benef-ico svg{width:40px;height:40px}
+.benef-card h3{font-size:1.35rem;margin-bottom:14px}
+.benef-card p{color:var(--cinza-texto);font-size:1rem}
+.saiba{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--laranja);font-weight:600;margin-top:24px;
+  text-transform:none;letter-spacing:0;
+}
+.saiba svg{width:16px;height:16px;transition:transform .25s}
+.saiba:hover svg{transform:translateY(3px)}
+
+/* Ícone de check (SVG que desenha no reveal) */
+.check-ico{width:26px;height:26px;flex:none}
+.check-ico circle{fill:var(--laranja)}
+.check-ico path{
+  fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:22;stroke-dashoffset:22;
+  transition:stroke-dashoffset .5s ease .15s;
+}
+.reveal.is-visible .check-ico path,
+.is-visible .check-ico path{stroke-dashoffset:0}
+
+/* ==========================================================================
+   QUEM SOMOS (pêssego)
+   ========================================================================== */
+.quem{position:relative;background:var(--pessego)}
+.quem-bg{
+  position:absolute;inset:0;
+  background:url('assets/img/orig/quem-somos-bg.jpg') center/cover no-repeat;
+  opacity:.14;
+}
+.quem .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}
+.quem-foto{position:relative}
+.quem-foto img{border-radius:var(--radius-card);width:100%;object-fit:cover;box-shadow:var(--sombra-card)}
+.quem-card{background:#fff;border-radius:var(--radius-card);padding:44px;box-shadow:var(--sombra-card)}
+.quem-card h2{margin-bottom:20px}
+.quem-card p{color:var(--cinza-texto);margin-bottom:16px}
+.pilares{display:grid;gap:16px;margin-top:26px}
+.pilar{display:flex;gap:14px;align-items:flex-start}
+.pilar b{color:var(--grafite)}
+.pilar span{color:var(--cinza-texto)}
+
+/* ==========================================================================
+   DIFERENCIAIS (branco)
+   ========================================================================== */
+.dif{background:#fff;padding:90px 0}
+.dif-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
+.dif-top .kicker{margin-bottom:24px}
+.dif-foto{position:relative}
+.dif-foto img{border-radius:var(--radius-card);width:100%}
+.dif-folder{
+  position:absolute;left:-24px;bottom:-24px;width:70%;height:80%;
+  background:var(--pessego2);border-radius:20px;z-index:-1;
+}
+.dif-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.dif-card{background:var(--cinza-bg2);border-radius:var(--radius-card);padding:34px;min-height:280px}
+
+/* Card 1 — contador + gráfico de barras */
+.num-1k{font-size:3rem;font-weight:800;color:var(--laranja);line-height:1}
+.dif-card .legenda{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
+.dif-card .legenda p{color:var(--cinza-texto);font-size:.95rem;padding-top:6px}
+.barchart{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:14px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{
+  width:100%;max-width:26px;background:var(--pessego2);border-radius:8px;
+  height:0;transition:height 1s cubic-bezier(.16,1,.3,1);
+}
+.bar-col small{color:var(--cinza-texto);font-size:.72rem;font-weight:600}
+
+/* Card 2 — avatares */
+.dif-card.cta{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.dif-card.cta h3{font-size:1.25rem}
+.avatars{display:flex}
+.avatars img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-left:-14px}
+.avatars img:first-child{margin-left:0}
+
+/* Card 3 — suporte + tags */
+.dif-card.suporte{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+.dif-card.suporte h3{font-size:1.2rem;margin-bottom:16px}
+.dif-card.suporte img{border-radius:16px;height:100%;object-fit:cover}
+.tags{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.tag{border:1.5px solid var(--grafite);border-radius:var(--radius-pill);padding:7px 18px;font-size:.8rem;font-weight:600}
+
+/* ==========================================================================
+   PARCEIROS (marquee suave)
+   ========================================================================== */
+.parceiros{background:var(--cinza-bg);padding:70px 0}
+.parceiros h2{text-align:center;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:44px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;align-items:center;gap:70px;width:max-content;animation:scrollX 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track img{height:56px;width:auto;object-fit:contain}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ==========================================================================
+   COMO FUNCIONA (branco)
+   ========================================================================== */
+.como{background:#fff;padding:90px 0}
+.como .container{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.como-foto{position:relative}
+.como-foto img{border-radius:var(--radius-card);width:100%}
+.como-balao{
+  position:absolute;left:-30px;top:34px;max-width:270px;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:18px;padding:20px;box-shadow:var(--sombra-card);
+}
+.como-balao .b-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.como-balao .b-ico{width:40px;height:40px;border-radius:50%;background:var(--pessego2);display:grid;place-items:center;flex:none}
+.como-balao .b-ico svg{width:20px;height:20px}
+.como-balao small{color:var(--cinza-texto);font-size:.85rem;line-height:1.4}
+.como-balao b{font-size:1.05rem}
+.como .kicker{margin-bottom:24px}
+.como h2{margin-bottom:20px}
+.como .sub{margin-bottom:28px}
+.checklist{display:grid;gap:18px}
+.check-item{display:flex;gap:14px;align-items:center;font-weight:600;color:var(--grafite)}
+
+/* ==========================================================================
+   PORTFÓLIO (branco + mapa)
+   ========================================================================== */
+.portfolio{position:relative;background:#fff;overflow:hidden}
+.portfolio-bg{position:absolute;inset:0;background:url('assets/img/orig/portfolio-bg-mapa.jpg') center/cover no-repeat;opacity:.5}
+.portfolio .container{position:relative;z-index:2;display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center;padding-top:80px;padding-bottom:80px}
+.portfolio-foto{position:relative}
+.portfolio-foto::before{content:"";position:absolute;left:-10px;top:20px;width:78%;height:80%;background:var(--laranja);border-radius:6px;z-index:1}
+.portfolio-foto img{position:relative;z-index:2}
+.portfolio-head{margin-bottom:34px}
+.portfolio-head .kicker{margin-bottom:22px}
+.portfolio-head h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.sol h3{font-size:1.15rem;margin-bottom:12px}
+.sol .box{border-radius:12px;padding:20px 22px;font-size:.92rem;line-height:1.5}
+.sol.laranja .box{background:var(--laranja);color:#fff}
+.sol.pessego .box{background:var(--pessego2);color:var(--laranja)}
+
+/* ==========================================================================
+   FAQ (pêssego)
+   ========================================================================== */
+.faq{background:var(--pessego);padding:90px 0}
+.faq .container{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.faq-big{font-size:clamp(3rem,8vw,6rem);font-weight:800;color:var(--laranja);line-height:.9}
+.faq-perg{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--laranja);font-weight:700;margin-bottom:22px}
+.faq-left .sub{color:var(--cinza-texto)}
+.faq-item{
+  background:#fff;border-radius:16px;margin-bottom:16px;
+  box-shadow:0 10px 30px rgba(36,36,36,.05);overflow:hidden;
+}
+.faq-item summary{
+  list-style:none;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:22px 26px;font-weight:600;color:var(--laranja);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item .mais{position:relative;width:20px;height:20px;flex:none}
+.faq-item .mais::before,.faq-item .mais::after{
+  content:"";position:absolute;background:var(--laranja);border-radius:2px;
+  top:50%;left:50%;transition:transform .3s;
+}
+.faq-item .mais::before{width:16px;height:2px;transform:translate(-50%,-50%)}
+.faq-item .mais::after{width:2px;height:16px;transform:translate(-50%,-50%)}
+.faq-item[open] .mais::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq-item .resposta{padding:0 26px 24px;color:var(--cinza-texto);font-size:.98rem}
+
+/* ==========================================================================
+   CTA DÚVIDAS (cinza + card branco)
+   ========================================================================== */
+.duvidas{background:var(--cinza-bg);padding:80px 0}
+.duvidas-card{background:#fff;border-radius:var(--radius-card);box-shadow:var(--sombra-card);padding:60px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.duvidas-card h2{margin-bottom:18px}
+.duvidas-card p{color:var(--cinza-texto)}
+.duvidas-box{background:var(--cinza-bg2);border-radius:18px;padding:34px;text-align:center}
+.wa-ico{width:64px;height:64px;border-radius:50%;background:var(--grafite);display:grid;place-items:center;margin:0 auto 22px}
+.wa-ico svg{width:32px;height:32px}
+
+/* ==========================================================================
+   DEPOIMENTOS (branco)
+   ========================================================================== */
+.depo{background:#fff;padding:90px 0}
+.depo .kicker.suave{margin-bottom:24px}
+.depo h2{max-width:640px;margin-bottom:40px}
+.depo-card{position:relative;background:var(--cinza-bg2);border-radius:var(--radius-card);padding:50px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.depo-aspas{position:absolute;top:-26px;left:60px;font-size:5rem;color:var(--laranja);font-weight:800;line-height:1;font-family:Georgia,serif}
+.depo-nome{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.depo-nome h3{font-size:1.5rem}
+.stars{color:var(--laranja);letter-spacing:3px;font-size:1.1rem}
+.depo-cargo{color:var(--cinza-suave);margin:4px 0 22px}
+.depo-txt{color:var(--cinza-texto)}
+.depo-foto img{border-radius:16px;width:100%}
+
+/* ==========================================================================
+   FOOTER (grafite)
+   ========================================================================== */
+.footer{position:relative;background:var(--grafite);color:#fff;padding:70px 0 30px;overflow:hidden}
+.footer-bg{display:none}
+.footer .container{position:relative;z-index:2}
+.footer-top{display:grid;grid-template-columns:1fr 1.2fr auto;gap:40px;align-items:start}
+.footer h2{font-size:1.9rem;margin-bottom:12px}
+.footer-top p{color:#b9bcbe}
+.footer-form{display:grid;gap:16px}
+.footer-form input{
+  background:transparent;border:1.5px solid var(--laranja);
+  border-radius:var(--radius-pill);padding:16px 26px;color:#fff;font-family:inherit;font-size:.95rem;
+}
+.footer-form input::placeholder{color:#c9ccce}
+.footer-form input:focus{outline:none;border-color:#fff}
+.footer-send{align-self:start}
+.footer-mid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;margin:50px 0 30px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12)}
+.footer-brand{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.footer-brand img{height:50px;width:auto}
+.footer-brand .info{font-size:.92rem;color:#d4d6d8;line-height:1.7}
+.socials{display:flex;gap:12px}
+.socials a{width:40px;height:40px;border-radius:9px;background:#fff;display:grid;place-items:center;transition:transform .25s,background .25s}
+.socials a:hover{transform:translateY(-3px);background:var(--laranja)}
+.socials a:hover svg{fill:#fff}
+.socials svg{width:18px;height:18px;fill:var(--grafite);transition:fill .25s}
+.footer-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:#9a9d9f}
+.footer-copy a{color:#9a9d9f}
+.footer-copy a:hover{color:#fff}
+
+/* ==========================================================================
+   WHATSAPP FLUTUANTE
+   ========================================================================== */
+.wa-float{
+  position:fixed;right:22px;bottom:22px;z-index:80;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;display:grid;place-items:center;
+  box-shadow:0 12px 30px rgba(37,211,102,.4);
+  transition:transform .25s;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media(max-width:900px){
+  .hero .container,.benef-top,.benef-cards,.quem .container,.dif-top,.dif-cards,
+  .como .container,.portfolio .container,.faq .container,.duvidas-card,
+  .depo-card,.footer-top{grid-template-columns:1fr}
+  .hero-txt{padding:48px 0 10px}
+  .hero-foto{order:-1}
+  .hero-foto img{margin:0 auto;max-height:400px}
+  .quem-foto{order:-1}
+  .dif-card.suporte,.sol-grid{grid-template-columns:1fr}
+  .footer-mid{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  .container{padding:0 18px}
+  .header .btn{padding:11px 22px;font-size:.8rem}
+  .header .logo img{height:44px}
+  .hero-cta{flex-wrap:wrap}
+  .benef-card.elevado{padding:34px 26px}
+  .quem-card,.duvidas-card,.depo-card{padding:30px}
+  .depo-card,.duvidas-card{padding:34px 24px}
+  .depo-foto{order:-1}
+  .faq-big{font-size:3rem}
+}
+
+/* Acessibilidade — respeitar quem prefere menos movimento */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,[data-stagger] > *{opacity:1!important;transform:none!important}
+  .bar{transition:none}
+  .check-ico path{stroke-dashoffset:0!important}
+}
+</style>
+</head>
+<body>
+<!-- ============ 1. HEADER ============ -->
+<header class="header">
+  <div class="container">
+    <a class="logo" href="#" aria-label="Calú Telecom - página inicial">
+      <img src="assets/img/logo-calu.png" alt="Logo Calú Telecom" width="140" height="52">
+    </a>
+    <a class="btn btn-laranja" href="https://wa.me/558120114795" target="_blank" rel="noopener">Contato</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 2. HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-txt">
+      <h1>Telefonia IP confiável, com o <span class="destaque">suporte que sua empresa merece</span>.</h1>
+      <p class="sub">Chega de perrengues com grandes operadoras. Tenha comunicação ágil, transparente e que funciona de verdade.</p>
+      <div class="hero-cta">
+        <a class="btn btn-laranja" href="https://wa.me/558120114795" target="_blank" rel="noopener">Simular agora</a>
+        <!-- Botão play redesenhado (SVG limpo + anel de pulso sutil) -->
+        <button class="play-btn" type="button" aria-label="Assistir vídeo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5.5v13a1 1 0 0 0 1.5.87l11-6.5a1 1 0 0 0 0-1.74l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <img src="assets/img/orig/hero-atendente.png" alt="Atendente da Calú Telecom sorrindo ao telefone" width="640" height="640" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. BENEFÍCIOS ============ -->
+<section class="beneficios">
+  <div class="container">
+    <div class="benef-top">
+      <div>
+        <span class="kicker reveal">Benefícios</span>
+        <h2 class="titulo reveal">Comunicação inteligente para sua empresa respirar aliviada.</h2>
+      </div>
+      <p class="sub reveal">Na CALÚ TELECOM, entendemos que seu negócio não pode parar por causa de uma telefonia ineficiente. Oferecemos soluções completas em Telefonia IP que garantem qualidade, economia e, acima de tudo, um suporte que realmente resolve.</p>
+    </div>
+
+    <div class="benef-cards">
+      <!-- Card 1: ícone telefone (SVG redesenhado) -->
+      <article class="benef-card reveal">
+        <div class="benef-ico">
+          <svg class="ico-tel" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="12" y="4" width="16" height="32" rx="4" fill="none" stroke="#FF8900" stroke-width="2.4"/>
+            <line x1="17" y1="9" x2="23" y2="9" stroke="#FF8900" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="20" cy="31" r="1.6" fill="#FF8900"/>
+          </svg>
+        </div>
+        <h3>Adeus a burocracia!</h3>
+        <p>Simplifique a gestão da sua telefonia e elimine as dores de cabeça com operadoras grandes.</p>
+        <a class="saiba" href="https://wa.me/558120114795" target="_blank" rel="noopener">Saiba Mais
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="#FF8900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- Card 2: elevado, ícone gráfico ascendente em círculo escuro (SVG redesenhado) -->
+      <article class="benef-card elevado reveal">
+        <div class="benef-ico escuro">
+          <svg class="ico-chart" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M6 26l8-8 6 5 10-11" fill="none" stroke="#FF8900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 12h6v6" fill="none" stroke="#FF8900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Reduza custos!</h3>
+        <p>Tenha chamadas de alta qualidade e uma conta de telefone até 40% mais econômica.</p>
+        <a class="saiba" href="https://wa.me/558120114795" target="_blank" rel="noopener">Saiba Mais
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="#FF8900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- Card 3: ícone maleta/suporte (SVG redesenhado) -->
+      <article class="benef-card reveal">
+        <div class="benef-ico">
+          <svg class="ico-case" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="6" y="14" width="28" height="18" rx="3" fill="none" stroke="#FF8900" stroke-width="2.4"/>
+            <path d="M15 14v-3a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3" fill="none" stroke="#FF8900" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="6" y1="22" x2="34" y2="22" stroke="#FF8900" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <h3>Suporte de verdade!</h3>
+        <p>Seu problema resolvido em até 4 horas, com atendimento humano e especializado.</p>
+        <a class="saiba" href="https://wa.me/558120114795" target="_blank" rel="noopener">Saiba Mais
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="#FF8900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. QUEM SOMOS ============ -->
+<section class="quem" id="quem-somos">
+  <div class="quem-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="quem-foto reveal">
+      <img src="assets/img/orig/quem-somos-foto.jpg" alt="Profissional sorrindo usando smartphone" loading="lazy" width="600" height="480">
+    </div>
+    <div class="quem-card reveal">
+      <h2 class="titulo">Quem somos</h2>
+      <p>Na CALÚ TELECOM, nossa história nasceu da visão de mercado de Marcos Caluete: oferecer o que faltava em telecomunicações — qualidade, agilidade e um suporte verdadeiramente humano.</p>
+      <p>Nossa missão é transformar a comunicação empresarial. Fornecemos soluções tecnológicas de ponta que garantem sua conectividade e eficiência, atuando como um parceiro confiável para o seu negócio.</p>
+      <p>Guiados por Inovação, Qualidade e Atendimento Humano, somos diferentes:</p>
+      <div class="pilares">
+        <div class="pilar">
+          <svg class="check-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-8.5"/></svg>
+          <span><b>Suporte Ágil e Real:</b> Chega de robôs! Resolvemos seus problemas em até 4 horas, com especialistas que entendem sua necessidade.</span>
+        </div>
+        <div class="pilar">
+          <svg class="check-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-8.5"/></svg>
+          <span><b>Tecnologia Confiável:</b> Nossos sistemas de Telefonia IP de ponta garantem chamadas cristalinas e uma operação estável.</span>
+        </div>
+        <div class="pilar">
+          <svg class="check-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-8.5"/></svg>
+          <span><b>Implementação Descomplicada:</b> Valorizamos seu tempo, garantindo uma transição rápida e sem burocracia.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. DIFERENCIAIS ============ -->
+<section class="dif">
+  <div class="container">
+    <div class="dif-top">
+      <div>
+        <span class="kicker reveal">Diferenciais</span>
+        <h2 class="titulo reveal">O que nos torna, <span class="destaque">a escolha certa</span> para sua empresa.</h2>
+      </div>
+      <div class="dif-foto reveal">
+        <span class="dif-folder" aria-hidden="true"></span>
+        <img src="assets/img/orig/diferenciais-suporte.jpg" alt="Equipe de atendimento com headset trabalhando" loading="lazy" width="560" height="320">
+      </div>
+    </div>
+
+    <div class="dif-cards">
+      <!-- Card 1: contador 1k+ + gráfico de barras (SVG/DOM animado no scroll) -->
+      <article class="dif-card reveal" id="barchart-card">
+        <div class="legenda">
+          <span class="num-1k">1k+</span>
+          <p>novos clientes nos últimos meses</p>
+        </div>
+        <div class="barchart" data-barchart>
+          <div class="bar-col"><span class="bar" data-h="55%"></span><small>AGO</small></div>
+          <div class="bar-col"><span class="bar" data-h="72%"></span><small>SET</small></div>
+          <div class="bar-col"><span class="bar" data-h="40%"></span><small>OUT</small></div>
+          <div class="bar-col"><span class="bar" data-h="62%"></span><small>NOV</small></div>
+          <div class="bar-col"><span class="bar" data-h="90%"></span><small>DEZ</small></div>
+        </div>
+      </article>
+
+      <!-- Card 2: CTA com avatares -->
+      <article class="dif-card cta reveal">
+        <h3>Seja mais um nessa história</h3>
+        <div class="avatars">
+          <img src="assets/img/orig/avatar-1.jpg" alt="Cliente satisfeito" loading="lazy" width="52" height="52">
+          <img src="assets/img/orig/avatar-2.jpg" alt="Cliente satisfeito" loading="lazy" width="52" height="52">
+          <img src="assets/img/orig/avatar-3.png" alt="Cliente satisfeito" loading="lazy" width="52" height="52">
+          <img src="assets/img/orig/avatar-4.jpg" alt="Cliente satisfeito" loading="lazy" width="52" height="52">
+          <img src="assets/img/orig/avatar-5.jpg" alt="Cliente satisfeito" loading="lazy" width="52" height="52">
+        </div>
+        <a class="btn btn-laranja" href="https://wa.me/558120114795" target="_blank" rel="noopener">Quero fazer parte</a>
+      </article>
+
+      <!-- Card 3: suporte + tags -->
+      <article class="dif-card suporte reveal">
+        <div>
+          <h3>Suporte completo para sua operação não parar</h3>
+          <div class="tags">
+            <span class="tag">Rápido</span>
+            <span class="tag">Humanizado</span>
+          </div>
+        </div>
+        <img src="assets/img/orig/diferenciais-suporte.jpg" alt="Atendente de suporte com headset" loading="lazy" width="180" height="200">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PARCEIROS ============ -->
+<section class="parceiros">
+  <div class="container">
+    <h2 class="titulo reveal">Empresas que estão conosco nesta jornada</h2>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <img src="assets/img/orig/parceiro-1.png" alt="euPet Plano de Saúde" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-2.png" alt="PetDream Hospital Veterinário" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-3.png" alt="bongi" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-4.png" alt="Glinorte" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-5.png" alt="Sanlife Home Care" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-6.png" alt="Palma Máquinas e Ferramentas" loading="lazy" height="56">
+      <!-- duplicado para loop contínuo -->
+      <img src="assets/img/orig/parceiro-1.png" alt="" aria-hidden="true" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-2.png" alt="" aria-hidden="true" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-3.png" alt="" aria-hidden="true" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-4.png" alt="" aria-hidden="true" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-5.png" alt="" aria-hidden="true" loading="lazy" height="56">
+      <img src="assets/img/orig/parceiro-6.png" alt="" aria-hidden="true" loading="lazy" height="56">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. COMO FUNCIONA ============ -->
+<section class="como">
+  <div class="container">
+    <div class="como-foto reveal">
+      <img src="assets/img/orig/comofunciona-foto.jpg" alt="Profissional de camisa branca ao telefone" loading="lazy" width="560" height="600">
+      <div class="como-balao">
+        <div class="b-top">
+          <span class="b-ico">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13l4-4 3 2.5L17 4" fill="none" stroke="#FF8900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 4h4v4" fill="none" stroke="#FF8900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <small>Se suas vendas não podem cair, sua ligação também não!</small>
+        </div>
+        <b>Telefonia IP é conexão segura</b>
+      </div>
+    </div>
+    <div>
+      <span class="kicker reveal">Como funciona</span>
+      <h2 class="titulo reveal">Transforme a telefonia da sua empresa em 3 passos simples e ágeis!</h2>
+      <p class="sub reveal">Na CALÚ TELECOM, valorizamos seu tempo. Descomplicamos a migração para a Telefonia IP para que você comece a economizar e ter um suporte de verdade o mais rápido possível.</p>
+      <div class="checklist reveal">
+        <div class="check-item">
+          <svg class="check-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-8.5"/></svg>
+          Diagnóstico Rápido e Sem Compromisso
+        </div>
+        <div class="check-item">
+          <svg class="check-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-8.5"/></svg>
+          Migração Simples e Rápida
+        </div>
+        <div class="check-item">
+          <svg class="check-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-8.5"/></svg>
+          Suporte Ativo e Economia Imediata
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. PORTFÓLIO ============ -->
+<section class="portfolio" id="solucoes">
+  <div class="portfolio-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="portfolio-foto reveal">
+      <img src="assets/img/orig/portfolio-atendente.png" alt="Atendente da Calú Telecom com headset" loading="lazy" width="440" height="560">
+    </div>
+    <div>
+      <div class="portfolio-head">
+        <span class="kicker reveal">Portifólio</span>
+        <h2 class="titulo reveal">Conheça outras soluções que a Calú tem para sua empresa.</h2>
+      </div>
+      <div class="sol-grid" data-stagger>
+        <div class="sol laranja">
+          <h3>PABX e URA em nuvem</h3>
+          <p class="box">Automatize o primeiro contato com seus clientes. Direcione chamadas de forma inteligente e ofereça atendimento 24h, melhorando a experiência.</p>
+        </div>
+        <div class="sol pessego">
+          <h3>Portaria Digital</h3>
+          <p class="box">Comunicação interna avançada e segura para seu condomínio. Substitua interfones convencionais por um sistema IP moderno e eficiente.</p>
+        </div>
+        <div class="sol pessego">
+          <h3>Controle de acesso</h3>
+          <p class="box">Gerencie e monitore o acesso da sua empresa com segurança e tecnologia. Oferecemos soluções modernas para controlar entradas e saídas de forma eficiente.</p>
+        </div>
+        <div class="sol laranja">
+          <h3>Portabilidade Numérica</h3>
+          <p class="box">Traga seu número fixo para a CALÚ sem burocracia ou interrupção. Mantenha sua identidade e desfrute de um serviço de telefonia IP superior.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-left">
+      <span class="faq-big reveal">F.A.Q</span>
+      <h2 class="faq-perg reveal">Perguntas</h2>
+      <p class="sub reveal">Reunimos as perguntas mais comuns para que você tenha todas as informações e sinta-se seguro(a) em cada etapa da sua decisão.</p>
+    </div>
+    <div data-stagger>
+      <details class="faq-item">
+        <summary>O que é Telefonia IP e quais as vantagens para minha empresa? <span class="mais" aria-hidden="true"></span></summary>
+        <p class="resposta">Telefonia IP (ou VoIP) é um sistema de comunicação que utiliza a internet para realizar chamadas. As principais vantagens são a redução de custos (em até 40% em relação à telefonia tradicional), qualidade de chamada superior, flexibilidade (seus ramais podem funcionar em qualquer lugar com internet) e escalabilidade (adicionar ou remover ramais é fácil e rápido).</p>
+      </details>
+      <details class="faq-item">
+        <summary>A portabilidade numérica é complicada? Meu número pode ficar inativo? <span class="mais" aria-hidden="true"></span></summary>
+        <p class="resposta">Não é complicada, e seu número não ficará inativo! Na CALÚ TELECOM, cuidamos de todo o processo de portabilidade numérica do seu telefone fixo atual para o nosso sistema IP. É um processo ágil e transparente, garantindo a continuidade do seu contato e sem interrupção do serviço. Você mantém seu número de sempre, com a tecnologia do futuro.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Qual o diferencial do suporte técnico da CALU TELECOM? <span class="mais" aria-hidden="true"></span></summary>
+        <p class="resposta">Nosso diferencial é o atendimento humano e a agilidade na pronta resposta. Enquanto grandes operadoras podem levar dias para resolver um problema e te fazem falar com robôs, a CALÚ TELECOM se compromete a ter uma pronta resposta muito rápida. Em casos de necessidade de visita técnica, nosso tempo de resposta é de até 4 horas, garantindo que sua comunicação não pare.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como funciona o Controle de Acesso? <span class="mais" aria-hidden="true"></span></summary>
+        <p class="resposta">Nosso Controle de Acesso funciona com tecnologia IP e integra diversas soluções para gerenciar quem entra e sai do seu ambiente. Isso pode incluir portaria remota, biometria, reconhecimento facial ou cartões de acesso. Tudo é configurado para a segurança da sua empresa, com monitoramento centralizado e relatórios detalhados.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. CTA DÚVIDAS ============ -->
+<section class="duvidas">
+  <div class="container">
+    <div class="duvidas-card reveal">
+      <div>
+        <h2 class="titulo">Ainda tem alguma dúvida?</h2>
+        <p>Ainda tem alguma dúvida? Fale com a CALÚ TELECOM!<br>
+        Nosso time de especialistas está pronto para te atender e tirar todas as suas dúvidas. Entre em contato via WhatsApp com apenas um clique e garanta um atendimento rápido, personalizado e sem robôs!</p>
+      </div>
+      <div class="duvidas-box">
+        <div class="wa-ico">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3Zm0 22.6c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.2 1.1 1.1-4.1-.3-.4a10 10 0 0 1-1.6-5.4C5.5 9.9 10.2 5.5 16 5.5s10.5 4.4 10.5 10-4.7 10.1-10.5 10.1Zm5.7-7.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.5 3.8 6 5.3 2.2.9 3 1 4.1.9.7-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+        </div>
+        <a class="btn btn-laranja" href="https://wa.me/558120114795" target="_blank" rel="noopener">Entrar em contato</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. DEPOIMENTOS ============ -->
+<section class="depo">
+  <div class="container">
+    <span class="kicker suave reveal">Depoimentos</span>
+    <h2 class="titulo reveal">Os clientes confiam e indicam de olhos fechados.</h2>
+    <div class="depo-card reveal">
+      <span class="depo-aspas" aria-hidden="true">&rdquo;</span>
+      <div>
+        <div class="depo-nome">
+          <h3>Demian Paes Barreto</h3>
+          <span class="stars" aria-label="5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+        <p class="depo-cargo">Diretor Comercial</p>
+        <p class="depo-txt">Demian Paes Barreto, Diretor da Eu Pet Plano de Saúde: "A CALÚ TELECOM redesenhou nosso atendimento e a comunicação nunca foi tão eficiente. Resolveram um problema complexo com agilidade e um suporte que fez toda a diferença. São parceiros de verdade!"</p>
+      </div>
+      <div class="depo-foto">
+        <img src="assets/img/orig/depoimento-demian.jpg" alt="Demian Paes Barreto, Diretor Comercial da Eu Pet Plano de Saúde" loading="lazy" width="300" height="260">
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 12. FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <h2>Agende uma consultoria gratuíta</h2>
+        <p>Fale com nosso time para entender como podemos lhe ajudar.</p>
+      </div>
+      <form class="footer-form" action="https://wa.me/558120114795" method="get" target="_blank" rel="noopener">
+        <input type="email" name="email" placeholder="* E-mail" required aria-label="E-mail">
+        <input type="text" name="nome" placeholder="Nome" aria-label="Nome">
+        <input type="tel" name="telefone" placeholder="Telefone" aria-label="Telefone">
+      </form>
+      <button class="btn btn-laranja footer-send" type="button" onclick="window.open('https://wa.me/558120114795','_blank','noopener')">Enviar</button>
+    </div>
+
+    <div class="footer-mid">
+      <div class="footer-brand">
+        <img src="assets/img/logo-calu.png" alt="Logo Calú Telecom" width="130" height="50">
+        <div class="info">
+          81 2011-4795<br>
+          comercial@calutelecom.com.br
+        </div>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/company/calutelecom" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 21 11 21 14v7h-4v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.38 1.6-2.38 3.27V21H9V9Z"/></svg>
+        </a>
+        <a href="https://wa.me/558120114795" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.4 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A7.9 7.9 0 0 1 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8Zm4.5-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5 0-1.4-.7-2.3-1.3-3.3-2.9-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.1-.4-.2Z"/></svg>
+        </a>
+        <a href="https://facebook.com/calutelecom" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8h3.2Z"/></svg>
+        </a>
+        <a href="https://instagram.com/calutelecom" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.42.37 1.06.42 2.23.06 1.28.07 1.66.07 4.9s0 3.6-.07 4.9c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.17-1.06.37-2.23.42-1.28.06-1.66.07-4.9.07s-3.6 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.42-.37-1.06-.42-2.23C2.21 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.17 1.06-.37 2.23-.42C8.4 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.16 0-3.53.01-4.78.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7C3.4 8.47 3.4 8.84 3.4 12s.01 3.53.07 4.78c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.25.06 1.62.07 4.78.07s3.53-.01 4.78-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.06-1.25.07-1.62.07-4.78s-.01-3.53-.07-4.78c-.04-.9-.19-1.38-.32-1.7a2.86 2.86 0 0 0-.68-1.06 2.86 2.86 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32-1.25-.06-1.62-.07-4.78-.07Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.15-.5a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      <span>&copy; 2026 Calú Telecom. Todos os direitos reservados.</span>
+      <span><a href="#">Termos de Uso</a> &middot; <a href="#">Políticas de Privacidade</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante discreto -->
+<a class="wa-float" href="https://wa.me/558120114795" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3Zm0 22.6c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.2 1.1 1.1-4.1-.3-.4a10 10 0 0 1-1.6-5.4C5.5 9.9 10.2 5.5 16 5.5s10.5 4.4 10.5 10-4.7 10.1-10.5 10.1Zm5.7-7.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.5 3.8 6 5.3 2.2.9 3 1 4.1.9.7-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script>
+/* ==========================================================================
+   Reveal on scroll + gráfico de barras + checks (vanilla, sem dependências)
+   ========================================================================== */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Elementos que animam ao entrar na viewport
+  var targets = document.querySelectorAll('.reveal, [data-stagger]');
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    // Sem animação: mostra tudo e preenche barras direto
+    targets.forEach(function(el){ el.classList.add('is-visible'); });
+    document.querySelectorAll('.bar').forEach(function(b){ b.style.height = b.dataset.h; });
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('is-visible');
+      // Se for o card do gráfico, anima as barras
+      if(e.target.id === 'barchart-card'){
+        e.target.querySelectorAll('.bar').forEach(function(bar, i){
+          setTimeout(function(){ bar.style.height = bar.dataset.h; }, i * 120);
+        });
+      }
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.18 });
+
+  targets.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
