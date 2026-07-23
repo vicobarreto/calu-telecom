@@ -22,7 +22,7 @@ assets/img/           → imagens
    
 ## Preview online 
 
-- 'calu-telecom.vibepreview.com'
+- https://calu-telecom.vibepreview.com
 
 ## Contato
 
